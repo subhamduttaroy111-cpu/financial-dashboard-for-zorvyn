@@ -1,0 +1,82 @@
+/**
+ * Page transitions and hover effects
+ */
+
+/* Page Enter Animation */
+#main-content {
+    animation: pageEnter 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hover Effects */
+.nav-link svg {
+    transition: transform 200ms ease;
+}
+
+.nav-link:hover svg {
+    transform: translateX(2px);
+}
+
+.summary-card:hover {
+    border-color: var(--accent);
+}
+
+.summary-card .card-value {
+    transition: color 200ms ease;
+}
+
+.summary-card:hover .card-value {
+    color: var(--accent);
+}
+
+/* Modal Open Animation */
+.modal-overlay {
+    animation: overlayFadeIn 200ms ease forwards;
+}
+
+@keyframes overlayFadeIn {
+    from { background-color: rgba(0, 0, 0, 0); }
+    to { background-color: rgba(0, 0, 0, 0.4); }
+}
+
+/* Table Row Hover */
+.data-table tr {
+    transition: background-color 150ms ease;
+}
+
+/* Chart Canvas Animation (handled by Chart.js usually, but we can wrap it) */
+canvas {
+    animation: zoomIn 800ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Count Up Pulse */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.val-updating {
+    animation: pulse 200ms ease;
+}
